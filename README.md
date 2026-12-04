@@ -83,7 +83,7 @@ docker compose exec api composer test
 
 ## Uso de inteligência artificial
 
-Um assistente de IA apoiou o desenvolvimento na documentação Swagger, na limpeza do código e na redação deste README.
+Um assistente de IA apoiou o desenvolvimento na criação dos testes, na documentação Swagger, na limpeza do código e na redação deste README.
 
 ## API hospedada
 
