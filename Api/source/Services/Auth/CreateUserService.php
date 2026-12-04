@@ -5,7 +5,6 @@ namespace Source\Services\Auth;
 use Exception;
 use Source\Model\User;
 use Fig\Http\Message\StatusCodeInterface as HttpResponse;
-use Source\Config;
 use Source\Repositories\Base\BaseRepository;
 
 class CreateUserService extends BaseRepository {
