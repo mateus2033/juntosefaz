@@ -21,11 +21,7 @@ class ProductController {
         protected DeleteProductService $deleteService
     ){}
 
-    public function index(
-        ServerRequestInterface $request,
-        ResponseInterface $response,
-        IndexProductFormRequest $formRequest
-    ): ResponseInterface 
+    public function index(ServerRequestInterface $request, ResponseInterface $response, IndexProductFormRequest $formRequest): ResponseInterface 
     {
         $filtros = Entry::consultation($request, ['page', 'per_page']);
  
@@ -46,11 +42,7 @@ class ProductController {
         );
     }
 
-    public function store(
-        ServerRequestInterface $request,
-        ResponseInterface $response,
-        StoreProductFormRequest $formRequest
-    ): ResponseInterface
+    public function store(ServerRequestInterface $request, ResponseInterface $response, StoreProductFormRequest $formRequest): ResponseInterface
     {
         $data = Entry::data($request);
 
@@ -71,10 +63,7 @@ class ProductController {
         );
     }
 
-    public function delete(
-        ResponseInterface $response, 
-        int $id
-    ): ResponseInterface 
+    public function delete(ResponseInterface $response, int $id): ResponseInterface 
     {
         $this->deleteService->execute($id);
         return Response::json($response, null, 204);

@@ -11,7 +11,8 @@ class StoreTransactionFormRequest extends FormRequest {
         return [
             'product_id' => 'required|integer|min:1',
             'quantity' => 'required|integer|min:1',
-            'idempotency_key' => 'required|max:100'
+            'idempotency_key' => 'required|max:100',
+            'method' => 'required|in:pix,credit_card'
         ];
     }
 
@@ -21,6 +22,7 @@ class StoreTransactionFormRequest extends FormRequest {
             'product_id' => 'Product',
             'quantity' => 'Quantity',
             'idempotency_key' => 'Idempotency key',
+            'method' => 'Method',
         ];
     }
 }

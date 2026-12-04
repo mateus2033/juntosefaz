@@ -22,6 +22,7 @@ return function (App $app): void {
     })->add(MiddlewareAuth::class);
 
     $app->group('/transaction', function (RouteCollectorProxy $group) {
+        $group->get('', [TransactionController::class, 'index']);
         $group->post('/store', [TransactionController::class, 'store']);
     })->add(MiddlewareAuth::class);
 
