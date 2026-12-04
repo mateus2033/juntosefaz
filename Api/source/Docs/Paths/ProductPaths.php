@@ -15,6 +15,13 @@ class ProductPaths
         parameters: [
             new OA\Parameter(ref: '#/components/parameters/Page'),
             new OA\Parameter(ref: '#/components/parameters/PerPage'),
+            new OA\Parameter(
+                name: 'search',
+                in: 'query',
+                required: false,
+                description: 'Busca por parte do nome ou pelo preço exato (ex.: mouse, 89.90 ou 89,90)',
+                schema: new OA\Schema(type: 'string', maxLength: 150)
+            ),
         ],
         responses: [
             new OA\Response(response: 200, description: 'Lista paginada', content: new OA\JsonContent(

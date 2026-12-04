@@ -36,6 +36,11 @@ abstract class FormRequest
         };
     }
 
+    protected function text(string $message): \Closure
+    {
+        return fn (mixed $value): bool|string => is_string($value) ?: $message;
+    }
+
     public function validate(array $data): bool
     {
         $this->data = $data;
