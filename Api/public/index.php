@@ -16,7 +16,6 @@ require $raiz . '/eloquent/bootstrap.php';
 $app = Bridge::create(MyContainer::MyContainer());
 $app->addBodyParsingMiddleware();
 $app->addRoutingMiddleware();
-//$app->add(RemoverBarraFinalMiddleware::class);
 $app->addErrorMiddleware(false, true, false)->setDefaultErrorHandler(Error::class);
 
 (require $raiz . '/router/router.php')($app);
