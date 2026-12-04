@@ -14,6 +14,11 @@
             "Container\\": "container/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
     "require": {
         "php": "^8.5.13",
         "ext-bcmath": "*",
@@ -41,6 +46,7 @@
     },
     "scripts": {
         "migrate": "vendor/bin/phinx migrate",
+        "test": "vendor/bin/phpunit",
         "seed": "vendor/bin/phinx seed:run",
         "migrate:rollback": "vendor/bin/phinx rollback",
         "migration:create": "vendor/bin/phinx create"

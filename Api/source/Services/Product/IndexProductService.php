@@ -26,7 +26,7 @@ class IndexProductService extends BaseRepository {
                 $price = str_replace(',', '.', $search);
 
                 if (is_numeric($price)) {
-                    $group->orWhereRaw('ROUND(price, 2) = ?', [round((float) $price, 2)]);
+                    $group->orWhereRaw('ROUND(price, 2) = ROUND(?, 2)', [round((float) $price, 2)]);
                 }
             }))
             ->orderBy('id')
