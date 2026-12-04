@@ -11,6 +11,7 @@ class IndexProductFormRequest extends FormRequest {
         return [
             'page' => 'integer|min:1',
             'per_page' => 'integer|min:1|max:100',
+            'search' => [$this->text('Search must be a text'), 'max:150'],
         ];
     }
 
@@ -19,6 +20,7 @@ class IndexProductFormRequest extends FormRequest {
         return [
             'page' => 'Page',
             'per_page' => 'Itens per page',
+            'search' => 'Search',
         ];
     }
 }

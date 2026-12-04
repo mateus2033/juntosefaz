@@ -66,6 +66,13 @@ Acesse http://localhost:8082/docs.
 2. Faça login em `/auth/login` e copie o `token`.
 3. Clique em **Authorize**, cole o token e teste as rotas.
 
+A listagem de produtos aceita `page`, `per_page` e `search`, que busca por parte do nome ou pelo preço exato:
+
+```
+GET /product?search=mouse
+GET /product?search=89,90
+```
+
 ## Testes automatizados
 
 O projeto ainda não possui testes automatizados.

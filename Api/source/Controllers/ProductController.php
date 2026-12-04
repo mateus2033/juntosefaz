@@ -23,7 +23,7 @@ class ProductController {
 
     public function index(ServerRequestInterface $request, ResponseInterface $response, IndexProductFormRequest $formRequest): ResponseInterface 
     {
-        $filtros = Entry::consultation($request, ['page', 'per_page']);
+        $filtros = Entry::consultation($request, ['page', 'per_page', 'search']);
  
         if (!$formRequest->validate($filtros)) {
             return Response::json(
