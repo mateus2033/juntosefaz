@@ -1,0 +1,49 @@
+{
+    "name": "root/api-juntosefaz",
+    "description": "API do juntosefaz",
+    "license": "MIT",
+    "config": {
+        "vendor-dir": "vendor",
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "platform": { "php": "8.5.13" }
+    },
+    "autoload": {
+        "psr-4": {
+            "Source\\": "source/",
+            "Container\\": "container/"
+        }
+    },
+    "require": {
+        "php": "^8.5.13",
+        "ext-bcmath": "*",
+        "firebase/php-jwt": "^7.0",
+        "illuminate/database": "^12.0",
+        "illuminate/events": "^12.0",
+        "illuminate/pagination": "^12.0",
+        "monolog/monolog": "^3.7",
+        "php-di/php-di": "^7.0",
+        "php-di/slim-bridge": "^3.4",
+        "rakit/validation": "^1.4",
+        "ramsey/uuid": "^4.7",
+        "robmorgan/phinx": "^0.16",
+        "slim/psr7": "^1.7",
+        "slim/slim": "^4.15.1",
+        "symfony/var-dumper": "^7.4",
+        "vlucas/phpdotenv": "^5.6",
+        "zircote/swagger-php": "^5.0"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.23",
+        "mockery/mockery": "^1.6",
+        "phpunit/phpunit": "^12.0"
+    },
+    "scripts": {
+        "migrate": "vendor/bin/phinx migrate",
+        "seed": "vendor/bin/phinx seed:run",
+        "migrate:rollback": "vendor/bin/phinx rollback",
+        "migration:create": "vendor/bin/phinx create"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
