@@ -2,6 +2,8 @@
 
 namespace Source;
 
+use Fig\Http\Message\StatusCodeInterface as HttpResponse;
+
 class Config
 {
     public static function loadEnv(): void
@@ -28,6 +30,17 @@ class Config
         }
 
         return ['secret' => $secret, 'ttl' => (int) self::env('JWT_TTL', 7200)];
+    }
+
+    public static function gateway(): array
+    {
+        $token = self::env('GATEWAY_TOKEN');
+    
+        if (!$token) {
+            throw new \RuntimeException('GATEWAY_TOKEN is not configured.', HttpResponse::STATUS_INTERNAL_SERVER_ERROR);
+        }
+    
+        return ['url' => self::env('GATEWAY_URL'), 'token' => $token];
     }
 
     public static function database(): array

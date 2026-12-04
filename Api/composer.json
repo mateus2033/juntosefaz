@@ -14,10 +14,16 @@
             "Container\\": "container/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
     "require": {
         "php": "^8.5.13",
         "ext-bcmath": "*",
         "firebase/php-jwt": "^7.0",
+        "guzzlehttp/guzzle": "^8.6",
         "illuminate/database": "^12.0",
         "illuminate/events": "^12.0",
         "illuminate/pagination": "^12.0",
@@ -40,6 +46,7 @@
     },
     "scripts": {
         "migrate": "vendor/bin/phinx migrate",
+        "test": "vendor/bin/phpunit",
         "seed": "vendor/bin/phinx seed:run",
         "migrate:rollback": "vendor/bin/phinx rollback",
         "migration:create": "vendor/bin/phinx create"

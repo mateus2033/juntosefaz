@@ -19,11 +19,7 @@ class UserController {
         protected CreateUserService $createUserService
     ){}
 
-    public function login(
-        ServerRequestInterface $request, 
-        ResponseInterface $response, 
-        LoginFormRequest $formRequest
-    ):  ResponseInterface 
+    public function login(ServerRequestInterface $request, ResponseInterface $response, LoginFormRequest $formRequest):  ResponseInterface 
     {
       
         $data = Entry::data($request);
@@ -49,11 +45,7 @@ class UserController {
 
     }
 
-    public function create(
-        ServerRequestInterface $request,
-        ResponseInterface $response,
-        CreateUserFormRequest $formRequest
-    ): ResponseInterface
+    public function create(ServerRequestInterface $request, ResponseInterface $response, CreateUserFormRequest $formRequest): ResponseInterface
     {
         $data = Entry::data($request);
 

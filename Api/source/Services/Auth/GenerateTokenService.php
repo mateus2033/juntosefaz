@@ -15,7 +15,6 @@ class GenerateTokenService
 
         return JWT::encode([
             'id' => $user->id,
-            'profile' => $user->perfil_id,
             'iat' => $now,
             'exp' => $now + $jwt['ttl'],
         ], $jwt['secret'], 'HS256');

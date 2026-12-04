@@ -3,6 +3,7 @@
 namespace Source\Services\Auth;
 
 use Exception;
+use Fig\Http\Message\StatusCodeInterface as HttpResponse;
 use Source\Config;
 use Source\Model\User;
 use Source\Repositories\Base\BaseRepository;
@@ -27,7 +28,7 @@ class LoginService extends BaseRepository {
         $isPasswordValid = password_verify($password, $user?->password);
         
         if (!$user || !$isPasswordValid) {
-            throw new Exception('Invalid email or password.', 401);
+            throw new Exception('Invalid email or password.', HttpResponse::STATUS_UNAUTHORIZED);
         }
  
         $token = $this->generateTokenService->execute($user);

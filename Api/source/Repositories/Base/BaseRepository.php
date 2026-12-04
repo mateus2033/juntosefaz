@@ -49,7 +49,6 @@ abstract class BaseRepository
         return $model ? $this->update($model, $data) : null;
     }
 
-    // delete/deleteById/destroy go through the Eloquent Model, so SoftDeletes and events are respected.
     public function delete(Model $model) { return $model->delete(); }
 
     public function deleteById(int $id): bool
