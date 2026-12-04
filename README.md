@@ -75,7 +75,11 @@ GET /product?search=89,90
 
 ## Testes automatizados
 
-O projeto ainda não possui testes automatizados.
+Testes de produtos e transações com PHPUnit. Eles usam SQLite em memória e simulam o gateway, sem alterar o banco local.
+
+```bash
+docker compose exec api composer test
+```
 
 ## Uso de inteligência artificial
 
