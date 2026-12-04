@@ -34,7 +34,6 @@ class LogTransactionService {
             $context['error'] = $error->getMessage();
         }
 
-        // A failure to write the log must never interrupt the sale.
         try {
             $this->logger->log($error === null ? Level::Info : Level::Error, $message, $context);
         } catch (Throwable $e) {

@@ -4,19 +4,15 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-    nginx supervisor libpng-dev libjpeg-dev libfreetype6-dev libonig-dev \
+    nginx supervisor libonig-dev \
     libxml2-dev libzip-dev zip unzip curl git procps net-tools && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
-RUN docker-php-ext-configure gd --with-freetype --with-jpeg && \
-    docker-php-ext-install -j$(nproc) pdo pdo_mysql mbstring zip exif pcntl bcmath gd
+RUN docker-php-ext-install -j$(nproc) pdo pdo_mysql mbstring zip pcntl bcmath
 
-RUN echo "upload_max_filesize = 100M" > /usr/local/etc/php/conf.d/uploads.ini && \
-    echo "post_max_size = 100M" >> /usr/local/etc/php/conf.d/uploads.ini && \
-    echo "memory_limit = 256M" >> /usr/local/etc/php/conf.d/uploads.ini && \
-    echo "max_execution_time = 300" >> /usr/local/etc/php/conf.d/uploads.ini
+RUN echo "memory_limit = 256M" > /usr/local/etc/php/conf.d/app.ini && \
+    echo "max_execution_time = 300" >> /usr/local/etc/php/conf.d/app.ini
 
-# Hardening: upload_progress is disabled (vector of CVE-2026-115560, fixed in 8.5.13).
 RUN echo "session.upload_progress.enabled = 0" > /usr/local/etc/php/conf.d/security.ini && \
     echo "expose_php = Off" >> /usr/local/etc/php/conf.d/security.ini
 

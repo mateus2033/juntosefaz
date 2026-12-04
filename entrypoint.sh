@@ -3,14 +3,15 @@ set -e
 
 cd /var/www/html
 
-if [ ! -d "vendor" ] || [ ! -f "vendor/autoload.php" ]; then
-    echo "Installing Composer dependencies..."
-    composer install --no-interaction --optimize-autoloader
-fi
+export COMPOSER_ALLOW_SUPERUSER=1
 
-if [ -d "vendor/bin" ]; then
-    chmod +x vendor/bin/* 2>/dev/null || true
-fi
+echo "Installing Composer dependencies..."
+composer install --no-interaction --optimize-autoloader
+
+chmod +x vendor/bin/* 2>/dev/null || true
+
+echo "Running database migrations..."
+composer migrate
 
 chown -R www-data:www-data /var/www/html
 

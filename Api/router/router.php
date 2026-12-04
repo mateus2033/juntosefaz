@@ -2,13 +2,16 @@
 
 use Slim\App;
 use Slim\Routing\RouteCollectorProxy;
+use Source\Controllers\DocsController;
 use Source\Controllers\ProductController;
 use Source\Controllers\TransactionController;
 use Source\Controllers\UserController;
-use Source\Helpers\Response;
 use Source\Middleware\Auth as MiddlewareAuth;
 
 return function (App $app): void {
+
+    $app->get('/docs', [DocsController::class, 'ui']);
+    $app->get('/docs/openapi.json', [DocsController::class, 'specification']);
 
     $app->group('/auth', function (RouteCollectorProxy $group) {
         $group->post('/login', [UserController::class, 'login']);
@@ -25,7 +28,4 @@ return function (App $app): void {
         $group->get('', [TransactionController::class, 'index']);
         $group->post('/store', [TransactionController::class, 'store']);
     })->add(MiddlewareAuth::class);
-
-    $app->post('/test-middleware', fn ($request, $response) => Response::json($response, 'OK'))
-        ->add(MiddlewareAuth::class);
 };
